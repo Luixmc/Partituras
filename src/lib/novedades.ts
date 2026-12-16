@@ -70,6 +70,33 @@ export type Tanda = {
 /** De más reciente a más antigua. */
 export const TANDAS: Tanda[] = [
   {
+    "fecha": "16 de diciembre de 2026",
+    "iso": "2026-12-16",
+    "entrada": "Los botones <strong>Anterior</strong> y <strong>Siguiente</strong> del culto ya no quedan tapados al bajar por la canción.",
+    "secciones": [
+      {
+        "titulo": "Nada encima de los botones",
+        "resumen": "Los números de las casillas y el control de tamaño ya no tapan los botones de abajo.",
+        "cambios": [
+          {
+            "tipo": "arreglado",
+            "titulo": "Al bajar por una canción, los números de casilla (1, 2) salían encima de Anterior y Siguiente.",
+            "detalle": [
+              "En las canciones con <strong>casillas de 1.ª y 2.ª vez</strong>, al bajar por la canción el «1» y el «2» se veían <strong>por encima</strong> de los botones Anterior y Siguiente del culto, y también encima de la barra de arriba de la canción (la del título). Ahora pasan <strong>por debajo</strong>, como el resto de los acordes."
+            ]
+          },
+          {
+            "tipo": "arreglado",
+            "titulo": "En el teléfono, el control de tamaño tapaba medio botón Siguiente.",
+            "detalle": [
+              "Dentro del culto, el cuadrito flotante <strong>− 100 % + ☾</strong> quedaba encima de la mitad del botón <strong>Siguiente</strong>. Ahora, en esa pantalla, se pone <strong>justo encima</strong> de los botones. En las demás pantallas sigue donde siempre."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "fecha": "14 de noviembre de 2026",
     "iso": "2026-11-14",
     "entrada": "En pantalla completa ya puedes ver <strong>las notas de la escala</strong> de la canción, en <strong>iPhone</strong> el botón de pantalla completa por fin hace algo, y con la <strong>letra del teléfono agrandada</strong> los acordes ya no se ven diminutos.",

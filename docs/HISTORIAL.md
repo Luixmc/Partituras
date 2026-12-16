@@ -4,6 +4,14 @@
 > Movido **tal cual** desde `CLAUDE.md` el 2026-09-11 (el recorte, L-256).
 > Lo nuevo se escribe **arriba**, debajo de esta cabecera.
 
+### 2026-12-16 · r96 · Nada encima de las barras (O-106)
+
+Isaac mandó captura: en «Queremos Fuego» el «1» y el «2» de las casillas salían encima de Anterior/Siguiente, y pidió
+revisar si había otra cosa así. Escrito en §9 antes de programar. Medido con Brave (CDP, `elementFromPoint`): defecto en el
+pie del culto y en la cabecera de la ficha; reproductor y barra de imprimir, limpios. Al buscar, el zoom flotante del
+teléfono tapaba medio «Siguiente»: Isaac eligió subirlo (`--pie-presentacion`). Detalle en `docs/ENCARGOS_CERRADOS.md`
+(O-106) y trampa **T-20**.
+
 ### 2026-11-14 · r95 · Teléfonos con la letra agrandada (O-103)
 
 Isaac aprobó «1 + 2» (título de sección en una línea y del tamaño de los acordes; rellenos y huecos también). Escrito en

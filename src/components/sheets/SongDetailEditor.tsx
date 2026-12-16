@@ -549,8 +549,11 @@ export default function SongDetailEditor({
       )}
 
       {/* Barra superior. `data-cabecera-cancion`: el reproductor de la melodía
-          la mide para pegarse justo debajo (O-75). */}
-      <div data-cabecera-cancion className="sticky top-0 z-10 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur md:px-8 dark:border-slate-700 dark:bg-slate-900/95">
+          la mide para pegarse justo debajo (O-75).
+          🔴 O-106 · `z-20` y no `z-10`: el número de casilla y las figuras de
+          la cuadrícula también son `z-10`, y como van DESPUÉS se pintaban
+          encima de la barra al bajar por la canción. */}
+      <div data-cabecera-cancion className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur md:px-8 dark:border-slate-700 dark:bg-slate-900/95">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3">
           <div className="flex-1">
             <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">

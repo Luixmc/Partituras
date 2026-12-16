@@ -4,6 +4,29 @@
 > Movido **tal cual** desde `CLAUDE.md` el 2026-09-11 (el recorte, L-256).
 > Lo nuevo se escribe **arriba**, debajo de esta cabecera.
 
+#### ✅ Hecho el 2026-12-16 · O-106 · Nada encima de las barras: números de casilla y el zoom flotante (r96)
+
+Isaac, 2026-12-16, con captura de «Queremos Fuego» en el culto (Escuela Dominical, 3/7): el «1» y el «2» de las casillas
+salían **encima de Anterior/Siguiente**; *«corrígelos y verifica que no haya otra cosa así»*.
+* **Causa:** el número de casilla y las figuras de `TablaturePreview` llevan `z-10`; el pie de `PresentationView` era
+  `sticky` **sin** `z-index` y la cabecera de la ficha (`SongDetailEditor`, `[data-cabecera-cancion]`) tenía `z-10`, igual
+  que ellos, y pierde por ir antes en la página.
+* **Medido antes de tocar** con Brave sin ventana (CDP): cada dibujo con `z` propio llevado debajo de cada barra y
+  `elementFromPoint` en el cruce. Pie del culto (1917×500, tamaño guardado 2): **8 de 8 cruces mal**; ficha PC **6/6**,
+  ficha teléfono **14/14**. Reproductor (`z-[5]`) y barra de imprimir (`z-10`): **0 cruces** — debajo del reproductor solo
+  está el pentagrama, sin `z`, y la barra de imprimir no se queda pegada al bajar. Esas dos **no se tocaron**.
+* **Y «otra cosa así»:** en el teléfono, el control flotante `ReadingControls` («− 100 % + ☾», `fixed bottom-20`) tapaba
+  **medio Siguiente** del culto, y el iconito «sin internet» (`md:bottom-4`) podía tapar su punta en el PC. Se le
+  preguntó: **eligió subirlo encima de la barra** (no esconderlo).
+* **Hecho:** pie y cabecera de la ficha a **`z-20`** (por debajo del clic que cierra los ajustes, z-30, y de la cabecera
+  de la presentación, z-40). `PresentationView` publica el alto de su pie en **`--pie-presentacion`** (en `<html>`, con
+  `ResizeObserver`, y lo quita al salir); el flotante y el aviso sin internet suman esa variable a su `bottom`. Fuera de
+  la presentación vale 0 y no cambia nada.
+* **Medido después:** 0 cruces mal en las cuatro vistas (culto PC y teléfono, ficha PC y teléfono); el flotante queda
+  15 px por encima del pie a 412 px. 313 pruebas, lint 0 errores.
+* ⚠️ **Lo que no se reprodujo al principio, y por qué** (T-20): con el tamaño automático la canción cabe y el número nunca
+  pasa bajo la barra; Isaac tenía un tamaño guardado. Se reprodujo guardando `presentacion-tamanos` y bajando el alto.
+
 #### ✅ Hecho el 2026-11-14 · O-103 · Teléfonos con la letra del sistema en «tamaño elefante» (r95) — falta que Isaac lo vea en ese teléfono (§9, fila 8)
 
 Isaac, 2026-11-04: *«hay músicos que ponen el tamaño del teléfono en tamaño elefante… la letra es un poco grande pero

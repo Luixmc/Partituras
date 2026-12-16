@@ -285,6 +285,26 @@ export default function PresentationView({ title, songs, backHref, startIndex = 
   // Referencias para medir el espacio disponible vs. el contenido y auto-ajustar.
   const mainRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+
+  // 🔴 O-106 · El alto del pie (Anterior/Siguiente), en `--pie-presentacion`.
+  // Lo que flota abajo —el «− 100 % + ☾» del teléfono y el iconito «sin
+  // internet»— se sube esa cantidad y deja de tapar «Siguiente». Isaac eligió
+  // subirlo (2026-12-16) y no esconderlo. Fuera de la presentación la variable
+  // no existe y cada uno vuelve a su sitio de siempre.
+  const pieRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const pie = pieRef.current;
+    if (!pie) return;
+    const raiz = document.documentElement;
+    const medir = () => raiz.style.setProperty("--pie-presentacion", `${Math.ceil(pie.getBoundingClientRect().height)}px`);
+    medir();
+    const obs = new ResizeObserver(medir);
+    obs.observe(pie);
+    return () => {
+      obs.disconnect();
+      raiz.style.removeProperty("--pie-presentacion");
+    };
+  }, []);
   // Espejo del tamaño actual para el lazo de auto-ajuste (sin re-disparar efecto).
   const scaleRef = useRef(fontScale);
   useEffect(() => {
@@ -1210,10 +1230,14 @@ export default function PresentationView({ title, songs, backHref, startIndex = 
 
       {/* Navegación inferior. En pantalla completa se ENCOGE y reserva su
           sitio, igual que la cabecera (O-63): flotando, el toque en un acorde
-          de la franja de abajo acababa pulsando «Siguiente». */}
-      <footer className={cn(
-        "flex flex-shrink-0 items-center gap-3 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950",
-        isFullscreen ? "px-2 py-1" : "sticky bottom-0 px-3 py-2.5"
+          de la franja de abajo acababa pulsando «Siguiente».
+          🔴 O-106 · `z-20`: el número de casilla (1, 2) y las figuras llevan
+          `z-10`, y sin capa propia la barra quedaba DEBAJO de ellos — Isaac vio
+          el «1» y el «2» encima de Anterior/Siguiente. Por debajo del clic que
+          cierra los ajustes (z-30) y de la cabecera (z-40). */}
+      <footer ref={pieRef} className={cn(
+        "z-20 flex flex-shrink-0 items-center gap-3 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950",
+        isFullscreen ? "relative px-2 py-1" : "sticky bottom-0 px-3 py-2.5"
       )}>
         <button
           type="button"

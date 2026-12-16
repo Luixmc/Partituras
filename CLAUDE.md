@@ -128,8 +128,8 @@ cada push a `main`.
 4. **Las migraciones del repositorio NO son la fuente de la verdad de la base de datos.**
    No coinciden (T-01). Antes de razonar sobre permisos, comprobar las políticas reales.
 5. ✅ **SÍ hay red de seguridad, y hay que usarla.** **313 pruebas** (`npm test`, sin dependencias
-   nuevas) y **CI en cada push** que ejecuta pruebas → lint → build. **21.133 líneas** de TypeScript
-   en **105 archivos**. *(Contado el 2026-11-14, y lo vigila `npm run docs`. Estas tres cifras cambian cada tanda: **antes de
+   nuevas) y **CI en cada push** que ejecuta pruebas → lint → build. **21.190 líneas** de TypeScript
+   en **105 archivos**. *(Contado el 2026-12-16, y lo vigila `npm run docs`. Estas tres cifras cambian cada tanda: **antes de
    citarlas, contarlas**.)*
    ⚠️ *Esto decía lo contrario —«no hay ni una prueba, ni CI»— hasta el 2026-09-04, y llevaba
    equivocado desde el 22 de agosto. Un chat nuevo lo leía aquí, en la sección que se llama «léeme
@@ -544,6 +544,7 @@ es una estimación del planificador, no un `count(*)`.**
 - **T-08** · Un servidor de desarrollo viejo se queda con el puerto y el nuevo se va a otro, callado.
 - **T-07** · Borrar una columna que el código PUBLICADO todavía usa rompe la página al instante.
 - **T-06** · Una canción en tono menor mostraba mal su tonalidad en la presentación.
+- **T-20** · Lo que la cuadrícula dibuja con `z-10` se pinta ENCIMA de una barra pegajosa sin `z-index` (O-106).
 - **T-19** · Un `calc()` dentro de un ATRIBUTO SVG (`r="calc(…)"`) funciona en el PC y en otro navegador deja el punto en 0.
 - **T-18** · `SUPABASE_ACCESS_TOKEN` significa DOS cosas, y el 2026-09-10 chocaron.
 - **T-17** · El middleware se ejecuta en CADA navegacion: ir a la base desde ahi tumba la pagina.
@@ -611,6 +612,7 @@ mismo cambio (arriba del todo), y aquí se borra su fila. Nada tachado, nada «�
 | 7 | **O-102 · Que Isaac confirme en los aparatos de esos músicos que la barra de abajo ya queda fija** (publicado en r93) | **De Isaac.** Arreglado para la causa reproducida: el armazón usaba `h-dvh` y donde `dvh` no existe (iOS < 15.4, Chrome < 108) se quedaba sin alto → barra al final del catálogo (medido: 12.501 px). Detalle en `docs/HISTORIAL.md` (r93). **Si en algún aparato sigue igual**, la causa es otra: pedir modelo, navegador y si tiene la letra del sistema agrandada (ver O-103) |
 | 8 | **O-103 · Que Isaac lo vea en el teléfono de ese músico** (letra del sistema en «tamaño elefante»; arreglado y publicado en **r95**, 2026-11-14) | **De Isaac.** Aprobado «1 + 2» y hecho: en la pantalla de tocar el título de sección va en una línea con «…» y el marco (rellenos, huecos) sigue al tamaño de los acordes con `min(px de siempre, em)`. Medido con «Amigo De Dios» a 412 px: letra del sistema al 200 % → acorde **9,6 → 24,5 px**; zoom 150 % → **17 → 24**; zoom 200 % → **19 → 21**; normal, igual (33). Detalle en `docs/ENCARGOS_CERRADOS.md` (O-103). **Si en ese Samsung sigue viéndose mal**: captura, y en Chrome → Configuración → Accesibilidad, qué opción de tamaño tiene |
 | 10 | **O-105 · Probar en un iPhone de verdad la pantalla completa** (Isaac, 2026-11-14; publicado en **r94**) | **De Isaac (o de un músico con iPhone).** Lo aprobado está hecho: donde el navegador no deja pantalla completa (iPhone: la Fullscreen API no existe para un `div`; Chrome en iPhone es Safari por dentro), el botón **esconde las barras de la propia página** (`sinBarras` en `PresentationView.tsx`: la raíz pasa a `fixed inset-0 z-[60]`) y **la primera vez** sale el aviso *«En iPhone, para que ocupe TODA la pantalla, instala la página: Compartir → Añadir a pantalla de inicio»* (no sale si ya está instalada). Medido simulándolo en Brave a 390 px (`docs/HISTORIAL.md`, r94). 🔴 **Él pidió probarlo en un iPhone de verdad antes de darlo por cerrado:** abrir una canción → pantalla completa → ¿se esconden las barras y sale el aviso? → cerrarlo, salir y volver a entrar (ya no sale) → instalar la página y entrar desde el icono. Si algo falla: modelo de iPhone, versión de iOS y captura |
+
 
 #### ✅ SE FUE SOLO · «This request was blocked · 403 Forbidden» (2026-09-14 → 2026-09-17)
 
@@ -709,7 +711,7 @@ el enlace de WhatsApp.
 👥 **Dos cuentas de Claude** desde el 2026-09-11 (§1): cuando se acaba el límite de una, sigue con la
 otra. **Por eso esta tabla tiene que estar siempre al día**: la otra cuenta no ve este chat.
 
-#### Estado del árbol — **2026-11-14, todo PUBLICADO en r95**
+#### Estado del árbol — **2026-12-16, todo PUBLICADO en r96**
 
 > 🔴 **Esta tabla se reescribe entera al cerrar cada tanda, y se CUENTA, no se recuerda.** El
 > 2026-09-07 tenía **la fila «Pruebas» DUPLICADA** —197 en una y 192 en otra— y las dos estaban mal.
@@ -717,10 +719,10 @@ otra. **Por eso esta tabla tiene que estar siempre al día**: la otra cuenta no 
 
 | | |
 |---|---|
-| Último commit publicado | **r95** — teléfonos con la letra agrandada (O-103). `git log -1` da el hash. **Árbol limpio** |
-| Última versión | **r95** — **con la letra del teléfono agrandada, los acordes de la pantalla de tocar ya no se encogen** (O-103: título de sección en una línea y marco con `min(px, em)`), y el aviso «En iPhone…» solo donde no existe la pantalla completa. Antes, **r94** — **botón «Escala»** junto a ♭/♯ con las 7 notas del tono que se lee (O-104) y **«sin barras» donde no hay pantalla completa** (iPhone), con aviso de instalar la página (O-105). Antes, **r93** — **la barra de abajo queda fija también donde no existe `dvh`** (O-102) y **el + de la pantalla completa llega a 800 %** (O-101). Antes, **r92** — **lo que no cabe en su fila se parte por dentro** (O-100): ningún acorde cortado en el teléfono. Antes, **r91** — **el aviso sin internet sale UNA vez por apertura** y luego un iconito (O-99). Antes, **r90** — **se guarda TODO enseguida** (O-98): también la pantalla completa de cada canción, Letras y Melodía; ~33 MB, ~4 MB de datos. Antes, **r89** — **se guarda solo** (O-97): fuera el botón; al abrir la página con sesión se baja todo en silencio. Antes, **r88** — **tocar sin internet** (O-96): el service worker por fin se registra, botón «Guardar para tocar sin internet» en Catálogo y Cultos (~10 MB), aviso «Copia guardada · fecha», búsqueda sin red, «Cerrar sesión» borra lo guardado. Antes, **r87** — botón «Eliminar canción» en la pestaña Edición, solo admin, con diálogo que nombra los cultos (O-95). Antes, **r86** — el tono original sale desactivado («· original») en «Nueva tonalidad» y en el «Transponer» del culto, y la ficha avisa si la tonalidad cae en un tono con versión (O-94). Antes, **r85** — «Nueva tonalidad» y el tono en el culto ofrecen solo mayores o solo menores, según la canción (O-93). Antes, **r84** — los menús y el calendario los dibuja la página (O-91), el transporte ya no se salta acordes ni toca la letra (O-89), el calderón con punto en el teléfono (O-92), figuras en la botonera (O-90), todas las categorías en el culto (O-88). Antes, **r83**: la melodía para todos los roles (O-87); **r82**: el PDF del culto en el tono del instrumento y con la melodía (O-86); **r81**: el silencio ya no se sale por abajo (O-54 ②); **r80**: la sección sin etiqueta también lleva banda (O-85); **r79**: el color va en la banda y no en la letra (O-84); **r78**: un color por sección (O-83, de Carlos) |
+| Último commit publicado | **r96** — nada encima de las barras (O-106). `git log -1` da el hash. **Árbol limpio** |
+| Última versión | **r96** — **los números de casilla ya no salen encima de Anterior/Siguiente ni de la cabecera de la ficha** (`z-20`), y en el teléfono **el zoom flotante sube sobre la barra del culto** (O-106). Antes, **r95** — **con la letra del teléfono agrandada, los acordes de la pantalla de tocar ya no se encogen** (O-103: título de sección en una línea y marco con `min(px, em)`), y el aviso «En iPhone…» solo donde no existe la pantalla completa. Antes, **r94** — **botón «Escala»** junto a ♭/♯ con las 7 notas del tono que se lee (O-104) y **«sin barras» donde no hay pantalla completa** (iPhone), con aviso de instalar la página (O-105). Antes, **r93** — **la barra de abajo queda fija también donde no existe `dvh`** (O-102) y **el + de la pantalla completa llega a 800 %** (O-101). Antes, **r92** — **lo que no cabe en su fila se parte por dentro** (O-100): ningún acorde cortado en el teléfono. Antes, **r91** — **el aviso sin internet sale UNA vez por apertura** y luego un iconito (O-99). Antes, **r90** — **se guarda TODO enseguida** (O-98): también la pantalla completa de cada canción, Letras y Melodía; ~33 MB, ~4 MB de datos. Antes, **r89** — **se guarda solo** (O-97): fuera el botón; al abrir la página con sesión se baja todo en silencio. Antes, **r88** — **tocar sin internet** (O-96): el service worker por fin se registra, botón «Guardar para tocar sin internet» en Catálogo y Cultos (~10 MB), aviso «Copia guardada · fecha», búsqueda sin red, «Cerrar sesión» borra lo guardado. Antes, **r87** — botón «Eliminar canción» en la pestaña Edición, solo admin, con diálogo que nombra los cultos (O-95). Antes, **r86** — el tono original sale desactivado («· original») en «Nueva tonalidad» y en el «Transponer» del culto, y la ficha avisa si la tonalidad cae en un tono con versión (O-94). Antes, **r85** — «Nueva tonalidad» y el tono en el culto ofrecen solo mayores o solo menores, según la canción (O-93). Antes, **r84** — los menús y el calendario los dibuja la página (O-91), el transporte ya no se salta acordes ni toca la letra (O-89), el calderón con punto en el teléfono (O-92), figuras en la botonera (O-90), todas las categorías en el culto (O-88). Antes, **r83**: la melodía para todos los roles (O-87); **r82**: el PDF del culto en el tono del instrumento y con la melodía (O-86); **r81**: el silencio ya no se sale por abajo (O-54 ②); **r80**: la sección sin etiqueta también lleva banda (O-85); **r79**: el color va en la banda y no en la letra (O-84); **r78**: un color por sección (O-83, de Carlos) |
 | Pruebas | **313** · lint **0 errores, 64 avisos** · build **0** |
-| Tamaño | **21.133 líneas** de TypeScript en **105 archivos** |
+| Tamaño | **21.190 líneas** de TypeScript en **105 archivos** |
 | CI | verde · **26 de 26 pantallas** comprobadas en producción |
 | Migraciones | **24**, **todas aplicadas** (de la 020 a la 024, el 2026-09-10) |
 | Páginas desechables | **ninguna viva.** Han existido **seis** y **ninguna ha llegado nunca a producción** |
@@ -892,9 +894,9 @@ fue su propio fallo**, que es la mejor señal de que mide de verdad.
 
 | Fecha | Tanda |
 |---|---|
+| 2026-12-16 | **r96** · **nada encima de las barras** (O-106): números de casilla bajo el pie del culto y la cabecera de la ficha (`z-20`); el zoom flotante del teléfono sube sobre Anterior/Siguiente (`--pie-presentacion`) |
 | 2026-11-14 | **r95** · **teléfonos con la letra agrandada** (O-103, aprobado «1 + 2»): título de sección en una línea y marco con `min(px, em)`; acorde 9,6 → 24,5 px con la letra al 200 % |
 | 2026-11-14 | Sin código · **O-103** reproducido y medido (títulos de sección en `rem` + auto-ajuste = acordes al 40 %): propuesta en §9, fila 8 |
-| 2026-11-14 | **r94** · **la escala en la pantalla completa** (O-104: botón «Escala», 7 notas, menor natural) y **«sin barras» en iPhone** con aviso de instalarla (O-105; falta probarlo en un iPhone de verdad) |
 
 Todo lo demás, tanda por tanda desde el 2026-08-19: **`docs/HISTORIAL.md`**.
 

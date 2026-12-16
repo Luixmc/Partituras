@@ -55,7 +55,9 @@ export default async function DashboardLayout({
 
         {/* Control de lectura flotante (solo móvil; en escritorio está en la
             barra lateral). Disponible en todas las secciones. */}
-        <div data-suelo className="fixed bottom-20 right-3 z-30 md:hidden">
+        {/* O-106 · En la presentación sube el alto de su pie (`--pie-presentacion`):
+            aquí abajo tapaba medio «Siguiente». En lo demás, 0 y queda igual. */}
+        <div data-suelo className="fixed bottom-[calc(5rem+var(--pie-presentacion,0px))] right-3 z-30 md:hidden">
           <ReadingControls className="shadow-lg" />
         </div>
 

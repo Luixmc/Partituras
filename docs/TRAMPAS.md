@@ -5,6 +5,15 @@
 > Lo nuevo se escribe **arriba**, debajo de esta cabecera.
 
 
+**T-20 · Lo que la cuadrícula dibuja con `z-10` se pinta ENCIMA de una barra pegajosa sin `z-index` (o con el mismo).**
+*Síntoma* (O-106, 2026-12-16): al bajar por una canción, el número de casilla «1»/«2» salía sobre Anterior/Siguiente.
+*Causa:* un `sticky` sin `z-index` no forma capa propia, y un `z-10` posterior en la página le gana; con `z` igual, gana
+el que va después. *Regla:* **toda barra pegajosa o fija que tenga contenido de la cuadrícula por debajo va a `z-20` o
+más.** Y para medirlo: `elementFromPoint` **se salta** lo que tiene `pointer-events: none` (los números y figuras lo
+tienen) → inyectar `pointer-events:auto` antes; las figuras SVG llevan `aria-hidden` **ellas mismas** (no filtrar por
+`closest("[aria-hidden]")`); y con el tamaño automático la canción cabe y nada llega a la barra → guardar un tamaño en
+`presentacion-tamanos` y bajar el alto de la ventana.
+
 **T-19 · Un `calc()` dentro de un ATRIBUTO SVG funciona en el PC y en otro navegador borra el dibujo.**
 *Síntoma:* Isaac, en su Samsung A05s: *«el calderón sale el arco pero no el punto»* (2026-10-04). En el PC,
 y en Brave emulando su teléfono, el punto **sí** salía: medido, 3,4 px.

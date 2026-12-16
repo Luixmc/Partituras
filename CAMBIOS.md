@@ -5,6 +5,19 @@
 
 ---
 
+## 16 de diciembre de 2026
+
+### 🔢 Nada encima de los botones
+
+- 🐛 En las canciones con **casillas de 1.ª y 2.ª vez**, al bajar por la canción el «1» y el «2» se veían
+  **por encima** de los botones **Anterior** y **Siguiente** del culto, y también encima de la barra de arriba
+  de la canción (la del título). Ahora pasan **por debajo**, como el resto de los acordes.
+- 🐛 En el teléfono, dentro del culto, el cuadrito flotante **− 100 % + ☾** tapaba la mitad del botón
+  **Siguiente**. Ahora, en esa pantalla, se pone **justo encima** de los botones. En las demás pantallas sigue
+  donde siempre.
+
+---
+
 ## 14 de noviembre de 2026
 
 ### 🔠 Teléfonos con la letra agrandada
