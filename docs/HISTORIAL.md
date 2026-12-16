@@ -11,6 +11,8 @@ revisar si había otra cosa así. Escrito en §9 antes de programar. Medido con 
 pie del culto y en la cabecera de la ficha; reproductor y barra de imprimir, limpios. Al buscar, el zoom flotante del
 teléfono tapaba medio «Siguiente»: Isaac eligió subirlo (`--pie-presentacion`). Detalle en `docs/ENCARGOS_CERRADOS.md`
 (O-106) y trampa **T-20**.
+Publicado (CI verde, 1 min 33 s) y **medido igual en producción**: 0 cruces mal en culto PC (8 cruces) y teléfono (8), ficha
+PC (6) y teléfono (14); el flotante a 15 px por encima del pie. Lección compartida: **L-634 [PA]**.
 
 ### 2026-11-14 · r95 · Teléfonos con la letra agrandada (O-103)
 
